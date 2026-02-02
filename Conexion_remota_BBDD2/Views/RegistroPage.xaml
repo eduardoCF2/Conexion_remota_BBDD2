@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Conexion_remota_BBDD2.Views.RegistroPage"
+             Title="Nuevo Registro">
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Label Text="Fecha" FontAttributes="Bold" />
+            <DatePicker x:Name="datePicker" />
+
+            <Label Text="¿Cómo te sientes hoy?" FontAttributes="Bold" />
+            <Editor x:Name="editorNota" HeightRequest="100" Placeholder="Escribe aquí..." />
+
+            <Label Text="Nivel de Actividad Física (0-10)" FontAttributes="Bold" />
+            <Slider x:Name="activitySlider" Minimum="0" Maximum="10" ValueChanged="OnSliderValueChanged" />
+            <ProgressBar x:Name="progresoSemanal" Progress="0" ProgressColor="{StaticResource Primary}" />
+
+            <Label Text="Nivel de Energía (1-5)" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="10">
+                <Stepper x:Name="energyStepper" Minimum="1" Maximum="5" Increment="1" ValueChanged="OnEnergyStepperValueChanged" />
+                <Label x:Name="energyValueLabel" Text="1" VerticalOptions="Center" FontSize="18" />
+            </HorizontalStackLayout>
+
+            <Button Text="Guardar en Nube" Clicked="OnGuardarClicked" Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
